@@ -1,0 +1,876 @@
+body {
+    background-color: #14171c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Sezione generica */
+section {
+    padding: 20px;
+    margin: 20px;
+    border-radius: 35px;
+    color: #422701;
+}
+section h2 {
+    margin-bottom: 10px;
+    color: #422701;
+    font-size: 48px;
+}
+
+/* Hero: video a tutta larghezza, parte dal bordo superiore */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 0 0 35px 35px;
+}
+
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(66, 39, 1, 0.45);
+    z-index: -1;
+}
+
+
+/* Contenitore trasparente: i due blocchi restano separati */
+header {
+    position: fixed;
+    top: 10px;
+    left: 20px;
+    right: 20px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    z-index: 1000;
+    background: none;
+}
+
+/* Blocco titolo a sinistra: nero con bordo bianco */
+.titolo-sinistra {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.titolo-sinistra h1 {
+    color: #fff;
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #fff;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.logo span {
+    display: inline-block;
+}
+
+.logo span:nth-child(1) { transform: rotate(-10deg) translateY(8px); }
+.logo span:nth-child(2) { transform: rotate(-7deg) translateY(4px); }
+.logo span:nth-child(3) { transform: rotate(-4deg) translateY(0px); }
+.logo span:nth-child(4) { transform: rotate(0deg) translateY(-4px); }
+.logo span:nth-child(5) { transform: rotate(4deg) translateY(-8px); }
+.logo span:nth-child(6) { transform: rotate(9deg) translateY(-12px); }
+
+/* Contenitore a pillola: il giallo viene tagliato dagli angoli arrotondati */
+.nav-destra {
+    background-color: #14181d;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    padding: 0;
+    overflow: hidden;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+nav li {
+    display: flex;
+}
+
+/* Ogni link riempie tutta l'altezza, senza spazi */
+.menu a {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu a:hover {
+    background-color: #f2bd4b;
+    color: #fff;
+}
+
+/* Contenuto dentro l'hero, con spazio sotto la navbar */
+/* Sezione scura sotto il video */
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    margin: 0;
+    padding: 120px 150px;
+    background-color: #14171c;
+    color: #f5f5f5;
+    font-family: 'Roboto', Arial, sans-serif;
+    border-radius: 0;
+}
+
+.intro-testo {
+    max-width: 1000px;
+}
+
+/* Etichetta verde in maiuscolo, spaziata */
+.intro-label {
+    color: #4a9a7b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 40px;
+}
+
+/* Testo grande e leggero */
+.intro-big {
+    font-size: clamp(1.8rem, 3.2vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: #f5f5f5;
+    margin: 0 0 50px 0;
+}
+
+/* Pulsante con bordo verde e arrotondato */
+.intro-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 40px;
+    border: 1.5px solid #4a9a7b;
+    border-radius: 999px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.intro-btn:hover {
+    background-color: #4a9a7b;
+    color: #14171c;
+}
+
+.intro-foto img {
+    display: block;
+    max-width: 300px;
+    height: auto;
+    border-radius: 20px;
+}
+
+/* Su telefono il testo e la foto vanno uno sotto l'altro */
+@media (max-width: 768px) {
+    .intro {
+        flex-direction: column;
+        padding: 70px 25px;
+        gap: 40px;
+    }
+}
+
+/* Seconda sezione */
+.secondo {
+    position: relative;
+    overflow: hidden;
+    background-color: #14171c;
+    color: #f5f5f5;
+    min-height: 100vh;
+    padding: 80px 50px;
+}
+
+/* Blocco testo a sinistra, con sfondo pieno per coprire le linee */
+.secondo-contenuto {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin-left: auto;      /* spinge il blocco verso destra */
+    margin-right: 0;
+    margin-top: 150px;      /* lo abbassa rispetto al bordo superiore */
+    padding: 40px;
+    background-color: #14171c;
+    border-radius: 20px;
+    text-align: left;
+}
+
+/* Titolo verde */
+.secondo h1 {
+    color: #4a9a7b;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+/* Testo bianco */
+.secondo section {
+    background: none;
+    padding: 0;
+    margin: 0;
+    color: #fff;
+}
+
+.secondo section h2,
+.secondo section p {
+    color: #fff;
+}
+
+.secondo section p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.secondo section img {
+    display: block;
+    max-width: 300px;
+    height: auto;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+/* Animazione di sfondo */
+.scie {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Linee diagonali, distribuite in verticale */
+.linea {
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.18);
+    transform: rotate(-25deg);
+    transform-origin: left center;
+}
+
+.linea:nth-child(1) { top: 5%; }
+.linea:nth-child(2) { top: 17%; }
+.linea:nth-child(3) { top: 29%; }
+.linea:nth-child(4) { top: 41%; }
+.linea:nth-child(5) { top: 53%; }
+.linea:nth-child(6) { top: 65%; }
+.linea:nth-child(7) { top: 77%; }
+.linea:nth-child(8) { top: 89%; }
+
+/* Puntino con scia che scorre lungo la linea */
+.punto {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 140px;
+    height: 5px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6));
+    animation: scorri 6s linear infinite;
+}
+
+/* Testa luminosa del puntino */
+.punto::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    top: -2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 0 10px #fff;
+}
+
+/* Velocità e ritardi diversi per ogni linea */
+.linea:nth-child(odd) .punto { animation-duration: 5s; }
+.linea:nth-child(even) .punto { animation-duration: 7.5s; }
+.linea:nth-child(2) .punto { animation-delay: -1s; }
+.linea:nth-child(3) .punto { animation-delay: -3s; }
+.linea:nth-child(4) .punto { animation-delay: -2s; }
+.linea:nth-child(5) .punto { animation-delay: -4.5s; }
+.linea:nth-child(6) .punto { animation-delay: -0.5s; }
+.linea:nth-child(7) .punto { animation-delay: -3.8s; }
+.linea:nth-child(8) .punto { animation-delay: -2.6s; }
+
+@keyframes scorri {
+    from { left: -10%; }
+    to   { left: 110%; }
+}
+
+footer {
+    background-color: #14171c;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #fff;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    background-color: #4a9a7b;
+    border-radius: 20px;
+    border-color: #ffffff;
+    padding: 5px 10px;
+}
+
+footer a:hover {
+    background-color: #fff;
+    color: #18523c;
+    border-color: #f9fbfa;
+    box-shadow: 0 0 5px #4a9a7b;
+}
+
+footer p {
+    margin: 10px 0 0 0;
+    font-size: 0.9rem;
+}
+
+
+
+
+/* Sezione profilo */
+
+
+
+.profilo-hero {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    padding: 140px 8vw 80px;
+    background-color: #0f1114;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+
+/* Cerchi concentrici sul lato destro */
+.anelli {
+    position: absolute;
+    right: -15vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(90vh, 80vw);
+    aspect-ratio: 1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.anello {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    animation: respira 8s ease-in-out infinite;
+}
+
+.anello.a2 { inset: 15%; animation-delay: -2s; }
+.anello.a3 { inset: 32%; animation-delay: -4s; }
+.anello.a4 { inset: 46%; animation-delay: -6s; }
+
+/* Puntino luminoso che ruota lungo il cerchio */
+.orbita {
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    animation: ruota 14s linear infinite;
+}
+
+.orbita::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 0 12px #fff;
+}
+
+.orbita-rossa::after {
+    background-color: #e0503c;
+    box-shadow: 0 0 12px #e0503c;
+}
+
+.anello .orbita-rossa { animation-duration: 20s; animation-direction: reverse; }
+
+@keyframes respira {
+    0%, 100% { opacity: 0.25; transform: scale(0.97); }
+    50%      { opacity: 0.7;  transform: scale(1); }
+}
+
+@keyframes ruota {
+    to { transform: rotate(360deg); }
+}
+
+/* Testo principale */
+.profilo-testo {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+}
+
+.titolo-animato {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -5px;
+    color: #fff;
+    margin: 0 0 40px 0;
+}
+
+/* Ogni riga entra da sotto, sfocata, una dopo l'altra */
+.titolo-animato span {
+    display: block;
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(6px);
+    animation: entra 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.titolo-animato span:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+@keyframes entra {
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}
+
+/* Sottotitolo che compare dopo il titolo */
+.sottotitolo {
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e6e6e6;
+    max-width: 420px;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: apparire 1.2s ease 1s forwards;
+}
+
+.sottotitolo + .sottotitolo {
+    animation-delay: 1.3s;
+}
+
+@keyframes apparire {
+    to { opacity: 1; }
+}
+
+/* Riduce le animazioni per chi le ha disattivate nel sistema */
+@media (prefers-reduced-motion: reduce) {
+    .anello, .orbita, .titolo-animato span, .sottotitolo {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+/* Registra la variabile --num per poterla animare */
+@property --num {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+}
+
+/* Sezione statistiche */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 50px;
+    margin: 0;
+    padding: 100px 8vw;
+    background-color: #0f1114;
+    color: #fff;
+    font-family: 'Roboto', Arial, sans-serif;
+    border-radius: 0;
+}
+
+/* Ogni colonna sale e compare in sequenza */
+.stat {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: salita 1s ease forwards;
+}
+
+.stat:nth-child(1) { animation-delay: 0.2s; }
+.stat:nth-child(2) { animation-delay: 0.4s; }
+.stat:nth-child(3) { animation-delay: 0.6s; }
+.stat:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes salita {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Icona sopra il numero */
+.stat-icona {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 30px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Numero grande che conta fino al valore in --target */
+.stat-numero {
+    display: block;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    counter-reset: n var(--num);
+    animation: conta 2s ease-out forwards;
+}
+
+.stat:nth-child(1) .stat-numero { animation-delay: 0.4s; }
+.stat:nth-child(2) .stat-numero { animation-delay: 0.6s; }
+.stat:nth-child(3) .stat-numero { animation-delay: 0.8s; }
+.stat:nth-child(4) .stat-numero { animation-delay: 1s; }
+
+.stat-numero::after {
+    content: counter(n);
+}
+
+@keyframes conta {
+    from { --num: 0; }
+    to   { --num: var(--target); }
+}
+
+/* Etichetta maiuscola con linea verde sotto */
+.stat-etichetta {
+    margin: 25px 0 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #4a9a7b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.stat-testo {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #cfcfcf;
+}
+
+/* Niente animazioni per chi le ha disattivate nel sistema */
+@media (prefers-reduced-motion: reduce) {
+    .stat, .stat-numero {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+    .stat-numero {
+        counter-reset: n var(--target);
+    }
+}
+
+/* Sezione interessi */
+.hobby {
+    margin: 0;
+    padding: 100px 8vw;
+    background-color: #0f1114;
+    color: #fff;
+    font-family: 'Roboto', Arial, sans-serif;
+    border-radius: 0;
+}
+
+.hobby-intestazione {
+    margin-bottom: 60px;
+}
+
+.hobby-etichetta {
+    color: #4a9a7b;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+}
+
+.hobby-titolo {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    color: #fff;
+    margin: 0;
+}
+
+/* Griglia delle card */
+.hobby-griglia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+/* Card con foto verticale */
+.hobby-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #1a1d22;
+    cursor: pointer;
+}
+
+.hobby-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(0.8);
+    transition: filter 0.5s ease, transform 0.6s ease;
+}
+
+.hobby-card:hover img {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.04);
+}
+
+/* Riquadro di testo in basso, con sfumatura scura */
+.hobby-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 30px 26px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.hobby-info h3 {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 6px 0;
+}
+
+.hobby-ruolo {
+    color: #f2bd4b;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+/* Voci che compaiono al passaggio del mouse */
+.hobby-tag {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hobby-tag li {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    color: #fff;
+}
+
+.hobby-card:hover .hobby-tag {
+    opacity: 1;
+    transform: none;
+}
+
+/* Su telefono, dove non c'è il mouse, le voci restano visibili */
+@media (hover: none) {
+    .hobby-tag {
+        opacity: 1;
+        transform: none;
+    }
+    .hobby-card img {
+        filter: grayscale(0%) brightness(0.9);
+    }
+}
+
+/* Blocchi FSL a timeline */
+.fsl-blocco {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 60px;
+    margin: 0;
+    padding: 100px 8vw 100px calc(8vw + 40px);
+    border-left: 1px solid var(--accento);
+    background-color: #14171c;
+    color: #f5f5f5;
+    font-family: 'Roboto', Arial, sans-serif;
+    border-radius: 0;
+}
+
+/* Punto in cima alla linea */
+.fsl-punto {
+    position: absolute;
+    top: 100px;
+    left: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--accento);
+}
+
+/* Titolo a sinistra, fisso durante lo scroll */
+.fsl-laterale {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+}
+
+.fsl-laterale h2 {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #fff;
+    margin: 0 0 12px 0;
+}
+
+.fsl-sottotitolo {
+    color: var(--accento);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* Contenuto a destra */
+.fsl-contenuto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+
+.fsl-testo {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #e6e6e6;
+    margin-bottom: 40px;
+}
+
+/* Elenco di punti separati da una linea */
+.fsl-punti {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fsl-punti li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--accento);
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.fsl-punti li a {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--accento);
+    text-decoration: none;
+}
+
+.fsl-punti li a:hover {
+    text-decoration: underline;
+}
+
+/* Su telefono la timeline diventa una colonna sola */
+@media (max-width: 768px) {
+    .fsl-blocco {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 70px 25px 70px 40px;
+    }
+
+    .fsl-laterale {
+        position: static;
+    }
+
+    .fsl-punto {
+        top: 70px;
+    }
+}
