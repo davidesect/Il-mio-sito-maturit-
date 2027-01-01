@@ -146,8 +146,7 @@ nav li {
     color: #fff;
 }
 
-/* Contenuto dentro l'hero, con spazio sotto la navbar */
-/* Sezione scura sotto il video */
+
 .intro {
     display: flex;
     align-items: center;
@@ -165,7 +164,7 @@ nav li {
     max-width: 1000px;
 }
 
-/* Etichetta verde in maiuscolo, spaziata */
+
 .intro-label {
     color: #4a9a7b;
     font-weight: 700;
@@ -174,7 +173,7 @@ nav li {
     margin-bottom: 40px;
 }
 
-/* Testo grande e leggero */
+
 .intro-big {
     font-size: clamp(1.8rem, 3.2vw, 3.2rem);
     font-weight: 300;
@@ -211,7 +210,7 @@ nav li {
     border-radius: 20px;
 }
 
-/* Su telefono il testo e la foto vanno uno sotto l'altro */
+/* Su telefono */
 @media (max-width: 768px) {
     .intro {
         flex-direction: column;
@@ -230,21 +229,21 @@ nav li {
     padding: 80px 50px;
 }
 
-/* Blocco testo a sinistra, con sfondo pieno per coprire le linee */
+/* Blocco testo a sinistra, con sfondo  */
 .secondo-contenuto {
     position: relative;
     z-index: 1;
     max-width: 650px;
-    margin-left: auto;      /* spinge il blocco verso destra */
+    margin-left: auto;      
     margin-right: 0;
-    margin-top: 150px;      /* lo abbassa rispetto al bordo superiore */
+    margin-top: 150px;      
     padding: 40px;
     background-color: #14171c;
     border-radius: 20px;
     text-align: left;
 }
 
-/* Titolo verde */
+
 .secondo h1 {
     color: #4a9a7b;
     font-family: 'Roboto', Arial, sans-serif;
@@ -254,7 +253,7 @@ nav li {
     margin-bottom: 30px;
 }
 
-/* Testo bianco */
+
 .secondo section {
     background: none;
     padding: 0;
@@ -312,7 +311,7 @@ nav li {
 .linea:nth-child(7) { top: 77%; }
 .linea:nth-child(8) { top: 89%; }
 
-/* Puntino con scia che scorre lungo la linea */
+/* Puntino con scia */
 .punto {
     position: absolute;
     top: -2px;
@@ -461,7 +460,7 @@ footer p {
     to { transform: rotate(360deg); }
 }
 
-/* Testo principale */
+
 .profilo-testo {
     position: relative;
     z-index: 1;
@@ -499,7 +498,7 @@ footer p {
     }
 }
 
-/* Sottotitolo che compare dopo il titolo */
+
 .sottotitolo {
     font-family: 'Roboto', Arial, sans-serif;
     font-size: 1rem;
@@ -549,7 +548,7 @@ footer p {
     border-radius: 0;
 }
 
-/* Ogni colonna sale e compare in sequenza */
+
 .stat {
     opacity: 0;
     transform: translateY(40px);
@@ -581,7 +580,7 @@ footer p {
     stroke-linejoin: round;
 }
 
-/* Numero grande che conta fino al valore in --target */
+/* Numero grande che conta */
 .stat-numero {
     display: block;
     font-family: 'Poppins', Arial, sans-serif;
@@ -606,7 +605,7 @@ footer p {
     to   { --num: var(--target); }
 }
 
-/* Etichetta maiuscola con linea verde sotto */
+
 .stat-etichetta {
     margin: 25px 0 14px;
     padding-bottom: 14px;
@@ -623,7 +622,7 @@ footer p {
     color: #cfcfcf;
 }
 
-/* Niente animazioni per chi le ha disattivate nel sistema */
+/* Niente animazioni */
 @media (prefers-reduced-motion: reduce) {
     .stat, .stat-numero {
         animation: none;
@@ -667,14 +666,14 @@ footer p {
     margin: 0;
 }
 
-/* Griglia delle card */
+
 .hobby-griglia {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 24px;
 }
 
-/* Card con foto verticale */
+
 .hobby-card {
     position: relative;
     aspect-ratio: 3 / 4;
@@ -698,7 +697,7 @@ footer p {
     transform: scale(1.04);
 }
 
-/* Riquadro di testo in basso, con sfumatura scura */
+
 .hobby-info {
     position: absolute;
     left: 0;
@@ -724,7 +723,7 @@ footer p {
     margin-bottom: 14px;
 }
 
-/* Voci che compaiono al passaggio del mouse */
+
 .hobby-tag {
     list-style: none;
     display: flex;
@@ -750,7 +749,7 @@ footer p {
     transform: none;
 }
 
-/* Su telefono, dove non c'è il mouse, le voci restano visibili */
+/* Su telefono */
 @media (hover: none) {
     .hobby-tag {
         opacity: 1;
@@ -761,7 +760,7 @@ footer p {
     }
 }
 
-/* Blocchi FSL a timeline */
+
 .fsl-blocco {
     position: relative;
     display: grid;
@@ -776,7 +775,7 @@ footer p {
     border-radius: 0;
 }
 
-/* Punto in cima alla linea */
+
 .fsl-punto {
     position: absolute;
     top: 100px;
@@ -811,7 +810,7 @@ footer p {
     text-transform: uppercase;
 }
 
-/* Contenuto a destra */
+/* Contenuto destra */
 .fsl-contenuto img {
     display: block;
     width: 100%;
@@ -858,7 +857,7 @@ footer p {
     text-decoration: underline;
 }
 
-/* Su telefono la timeline diventa una colonna sola */
+/* Su telefono la timeline 1 colonna */
 @media (max-width: 768px) {
     .fsl-blocco {
         grid-template-columns: 1fr;
